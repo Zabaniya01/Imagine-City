@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagine City — ค้นหาตัวตนกับ School of Digital Media (SDM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F7F3EB;
+      --card-bg: #FFFDF9;
+      --ink-dark: #2C2520;
+      --ink-muted: #6B5E54;
+      --border-sketch: #3D332C;
+      --accent-gold: #E5A93B;
+      --accent-blue: #4E89AE;
+      --accent-coral: #E06D53;
+      --accent-sage: #5A9367;
+      --accent-purple: #846A9E;
+      --shadow-sketch: 4px 4px 0px #3D332C;
+      --radius-sketch: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Anuphan', sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#DCD4C6 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      transition: background-color 0.8s ease;
+    }
+
+    body.chapter-0, body.chapter-1 { filter: saturate(0.65); }
+    body.chapter-2 { filter: saturate(0.85); }
+    body.chapter-3, body.chapter-4 { filter: saturate(1); }
+    body.chapter-5 { filter: saturate(1.1); background-color: #FFF9EE; }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-sketch);
+      border-radius: var(--radius-sketch);
+      box-shadow: var(--shadow-sketch);
+      overflow: hidden;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      background: #EFE8DA;
+      border-bottom: 2px solid var(--border-sketch);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chapter-badge {
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--accent-gold);
+      color: var(--ink-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-sketch);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #DCD3C4;
+      border: 1.5px solid var(--border-sketch);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+      transition: width 0.4s ease;
+    }
+
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .scene-image-box {
+      width: 100%;
+      background: #EAE2D3;
+      border-bottom: 2px solid var(--border-sketch);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-image-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prologue-banner {
+      padding: 44px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #2C2A32 0%, #44424E 100%);
+      color: #F7F3EB;
+      border-bottom: 2px solid var(--border-sketch);
+    }
+
+    .prologue-wisp {
+      display: inline-block;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 15%, #7CC6FE 55%, transparent 75%);
+      box-shadow: 0 0 24px #7CC6FE;
+      margin-bottom: 14px;
+      animation: floatWisp 2.5s ease-in-out infinite;
+    }
+
+    @keyframes floatWisp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .content-body {
+      padding: 26px 24px 30px;
+    }
+
+    h1, h2 {
+      font-family: 'Mali', cursive;
+      color: var(--ink-dark);
+      line-height: 1.35;
+    }
+
+    h1 { font-size: 1.65rem; margin-bottom: 12px; }
+    h2 { font-size: 1.35rem; margin-bottom: 10px; }
+
+    .story-text {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #3D352E;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .question-box {
+      background: #F4EFE4;
+      border-left: 4px solid var(--accent-gold);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      color: var(--ink-dark);
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid var(--border-sketch);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Anuphan', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      cursor: pointer;
+      box-shadow: 2px 3px 0px var(--border-sketch);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .choice-btn:hover {
+      background: #FFF6E0;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 5px 0px var(--border-sketch);
+    }
+
+    .choice-bullet {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #EFE8DA;
+      border: 1.5px solid var(--border-sketch);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 1px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--accent-gold);
+      color: var(--ink-dark);
+      border: 2.5px solid var(--border-sketch);
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-family: 'Mali', cursive;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 4px 0px var(--border-sketch);
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .primary-btn:hover {
+      background: #F0B648;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 6px 0px var(--border-sketch);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: #EFE8DA;
+      color: var(--ink-dark);
+      border: 2px solid var(--border-sketch);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: 'Anuphan', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    .form-hint { font-size: 0.82rem; color: var(--ink-muted); font-weight: 400; }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border-sketch);
+      border-radius: 10px;
+      font-family: 'Anuphan', sans-serif;
+      font-size: 0.95rem;
+      background: #FFFDF9;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .chip-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-sketch);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chip-option input { accent-color: var(--accent-blue); }
+
+    /* การ์ดผลลัพธ์ + รูปตัวละครจากโฟลเดอร์ images/ */
+    .result-card {
+      background: #FFF8E8;
+      border: 2px solid var(--border-sketch);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .char-showcase {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 16px;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 2px dashed #D1C5B4;
+      border-radius: 14px;
+    }
+
+    .char-showcase img {
+      max-height: 240px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(44, 37, 32, 0.15));
+    }
+
+    .dept-tag {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-sketch);
+      margin-bottom: 8px;
+    }
+
+    .career-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .career-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-sketch);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .hybrid-divider {
+      text-align: center;
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      margin: 14px 0;
+      color: var(--ink-muted);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #FFF2D6 0%, #FFE4B5 100%);
+      border: 2px solid var(--border-sketch);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="chapter-0">
+
+  <div class="app-container" id="app">
+    <div class="top-bar" id="topBar">
+      <span class="chapter-badge" id="chapterLabel">ก่อนออกเดินทาง</span>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+    </div>
+
+    <div class="scene-image-box hidden" id="imageBox">
+      <img id="sceneImage" src="" alt="ภาพประกอบฉาก" onerror="this.parentElement.classList.add('hidden')" />
+    </div>
+
+    <div class="prologue-banner" id="prologueBanner">
+      <div class="prologue-wisp"></div>
+      <div style="font-family: 'Mali', cursive; font-size: 1.15rem; opacity: 0.9;">IMAGINE CITY</div>
+      <div style="font-size: 0.9rem; opacity: 0.75; margin-top: 4px;">คืนสุดท้ายก่อนสีจะหายไป</div>
+    </div>
+
+    <div class="content-body" id="mainContent"></div>
+  </div>
+
+  <script>
+    const scores = { DGA: 0, DGD: 0, IGD: 0, AFX: 0, DEN: 0 };
+    let travelerData = {};
+    let stepIndex = 0;
+
+    // ผลลัพธ์ 5 สาขา พร้อมดึงภาพตัวละครจากโฟลเดอร์ images/
+    const deptResults = {
+      DGA: {
+        code: "DGA",
+        charImg: "images/DGA.png",
+        title: "นักรังสรรค์จินตนาการ [DGA]",
+        major: "สาขา Digital Arts",
+        quote: "ภาพวาดของเธอคือสีแรกที่ย้อมเมืองให้กลับมามีชีวิต ทุกคนเงยหน้ามองแล้วพูดตรงกันว่า \"นี่แหละโลกที่เราเคยฝันถึง\"",
+        color: "#E06D53",
+        careers: ["Illustrator", "Concept Artist", "Character Designer", "Webtoon / Comic Artist", "Storyboard Artist", "Background Artist", "Art Toy Designer", "Sticker / LINE Creator", "Children's Book Illustrator", "Visual Development Artist"]
+      },
+      DGD: {
+        code: "DGD",
+        charImg: "images/DGD.png",
+        title: "นักสร้างอัตลักษณ์แห่งธานี [DGD]",
+        major: "สาขา Digital Graphic Design",
+        quote: "ภาพลักษณ์ใหม่ที่เธอออกแบบทำให้ทั้งเมืองมีหน้าตาเป็นของตัวเอง ไม่มีใครสับสนอีกแล้วว่าที่นี่คือที่ไหน",
+        color: "#4E89AE",
+        careers: ["Graphic Designer", "Brand Identity Designer", "Art Director", "UI Designer", "Packaging Designer", "Editorial Designer", "Social Media Designer", "Motion Graphic Designer", "Poster / Key Visual Designer", "Creative Director"]
+      },
+      IGD: {
+        code: "IGD",
+        charImg: "images/IGD.png",
+        title: "นักสร้างเป้าหมายแห่งเกม [IGD]",
+        major: "สาขา Interactive and Game Design",
+        quote: "ทั้งเมืองกลายเป็นสนามเล่นของเธอ ทุกคนหัวเราะ ตื่นเต้น และไม่มีใครอยากให้เกมจบ",
+        color: "#5A9367",
+        careers: ["Game Designer", "Level Designer", "Game Artist", "UI/UX Designer for Games", "VR / AR Designer", "Game Producer", "Narrative Designer", "Technical Artist", "Playtest Designer", "Esports Content Producer"]
+      },
+      AFX: {
+        code: "AFX",
+        charImg: "images/AFX.png",
+        title: "ผู้มอบชีวิตแด่ภาพ [AFX]",
+        major: "สาขา Computer Animation and Visual Effects",
+        quote: "ภาพเคลื่อนไหวของเธอทำให้ท้องฟ้าสว่างวาบ ไม่มีใครเชื่อว่าทั้งหมดนี้เป็นฝีมือคนคนเดียว",
+        color: "#846A9E",
+        careers: ["3D Animator", "3D Modeler", "VFX Artist", "Compositor", "Rigging Artist", "Lighting Artist", "Texture Artist", "Motion Capture Artist", "Layout / Previs Artist", "Visual Effects Supervisor"]
+      },
+      DEN: {
+        code: "DEN",
+        charImg: "images/DEN.png",
+        title: "ผู้รวมใจให้เป็นหนึ่ง [DEN]",
+        major: "สาขา Digital Entertainment",
+        quote: "เธอไม่ได้ขึ้นเวทีคนเดียว เธอทำให้ทั้งเมืองได้ขึ้นเวทีไปพร้อมกัน",
+        color: "#D99B26",
+        careers: ["Content Creator", "Event / Show Producer", "Streaming Producer", "VTuber / Virtual Talent Producer", "Entertainment Marketer", "Social Media Manager", "Video Producer", "Community Manager", "Scriptwriter", "Brand Experience Designer"]
+      }
+    };
+
+    // ภาพเนื้อเรื่องดึงจากโฟลเดอร์ story-images/
+    const baseScenesBeforeBranch = [
+      {
+        id: "prologue",
+        chapter: "ก่อนออกเดินทาง",
+        chapterClass: "chapter-0",
+        image: null,
+        title: "คืนสุดท้ายก่อนสีจะหายไป",
+        story: "Imagine City เคยเป็นเมืองที่เต็มไปด้วยสีสัน เสียงหัวเราะ และผู้คนที่สร้างสิ่งมหัศจรรย์ทุกวัน\n\nแต่วันนี้ทุกอย่างซีดลงจนเหลือเพียงสีเทา ดวงไฟปริศนาดวงเล็กปรากฏขึ้นตรงหน้าแล้วกระซิบว่า \"ยังมีทางช่วยเมืองนี้ได้ ก่อนคืนเทศกาลจะมาถึง\"\n\nเลือกคำตอบที่ใกล้ใจเธอที่สุด ไม่ต้องคิดนาน แล้วเรื่องราวจะพาเธอไปพบตัวตนที่แท้จริง...",
+        isPrologue: true
+      },
+      {
+        id: "1.1",
+        chapter: "บทที่ 1 • ตื่นขึ้นในเมืองไร้สี",
+        chapterClass: "chapter-1",
+        image: "story-images/ฉาก 1.1 ตื่นขึ้นมา.jpg",
+        title: "ฉาก 1.1 ตื่นขึ้นมา",
+        story: "เธอลืมตาขึ้นมาท่ามกลางตึกรามบ้านช่องที่กลายเป็นสีเทาหม่น ดวงไฟสีฟ้าลอยเข้ามาใกล้พร้อมบอกว่าเวลากำลังนับถอยหลัง...",
+        question: "สิ่งแรกที่เธอเลือกทำคืออะไร?",
+        choices: [
+          { text: "หยิบสมุดสเก็ตช์ขึ้นมาวาดภาพความทรงจำของเมืองก่อนสีจะหายไปหมด", dept: "DGA" },
+          { text: "มองสำรวจป้ายสัญลักษณ์และแผนผังเมืองเพื่อหาจุดศูนย์กลาง", dept: "DGD" },
+          { text: "ลองแตะวัตถุรอบตัวเพื่อเช็กกติกาและกลไกของโลกใบนี้", dept: "IGD" },
+          { text: "สังเกตการเคลื่อนไหวของแสงและเงาที่กำลังจางหายไปบนท้องฟ้า", dept: "AFX" },
+          { text: "ตะโกนเรียกหาผู้คนรอบข้างเพื่อชวนกันออกสำรวจ", dept: "DEN" }
+        ]
+      },
+      {
+        id: "1.2",
+        chapter: "บทที่ 1 • ตื่นขึ้นในเมืองไร้สี",
+        chapterClass: "chapter-1",
+        image: "story-images/ฉาก 1.2 ของติดตัว.jpg",
+        title: "ฉาก 1.2 ของติดตัว",
+        story: "ก่อนออกเดินทาง ดวงไฟเสกสิ่งของ 5 อย่างขึ้นมาตรงหน้า แต่เธอพกติดตัวไปได้เพียงชิ้นเดียวเท่านั้น",
+        question: "เธอจะเลือกหยิบชิ้นไหนใส่กระเป๋า?",
+        choices: [
+          { text: "พู่กันและชุดสีที่วาดแล้วเกิดเป็นรูปร่างจริงได้", dept: "DGA" },
+          { text: "เข็มทิศและตราประทับที่จัดระเบียบทุกอย่างให้ชัดเจน", dept: "DGD" },
+          { text: "ลูกเต๋าปริศนาที่เปลี่ยนอุปสรรคให้กลายเป็นด่านท้าทาย", dept: "IGD" },
+          { text: "เลนส์กล้องวิเศษที่มองเห็นภาพเคลื่อนไหวและมิติซ่อนเร้น", dept: "AFX" },
+          { text: "โทรโข่งเรืองแสงที่ส่งเสียงไปถึงใจผู้คนได้ทั้งเมือง", dept: "DEN" }
+        ]
+      },
+      {
+        id: "1.3",
+        chapter: "บทที่ 1 • ตื่นขึ้นในเมืองไร้สี",
+        chapterClass: "chapter-1",
+        image: "story-images/ฉาก 1.3 ทางแยกห้าสาย.jpg",
+        title: "ฉาก 1.3 ทางแยกห้าสาย",
+        story: "เดินมาจนสุดถนน เธอพบป้ายบอกทางห้าสายที่ชี้ไปยังย่านต่าง ๆ ของ Imagine City แต่ละสายมีบรรยากาศต่างกันชัดเจน",
+        question: "เธอจะก้าวเดินไปตามเสียงเรียกของเส้นทางไหน?",
+        choices: [
+          { text: "เส้นทางที่มีกลิ่นสีไม้และภาพวาดลอยละล่องในอากาศ", dept: "DGA" },
+          { text: "เส้นทางที่มีป้ายไฟเรขาคณิตเรียงตัวสวยงามเป็นระเบียบ", dept: "DGD" },
+          { text: "เส้นทางที่มีเสียงเอฟเฟกต์เด้งดึ๋งเหมือนกำลังเก็บเลเวล", dept: "IGD" },
+          { text: "เส้นทางที่มีแสงสปอตไลต์ฉายภาพเงาเคลื่อนไหวบนกำแพง", dept: "AFX" },
+          { text: "เส้นทางที่มีเสียงเพลงและเสียงเชียร์ดังแว่วมาแต่ไกล", dept: "DEN" }
+        ]
+      },
+      {
+        id: "2.1",
+        chapter: "บทที่ 2 • ปัญหาของชาวเมือง",
+        chapterClass: "chapter-2",
+        image: "story-images/ฉาก 2.1 สะพานที่พังครึ่งหนึ่ง.jpg",
+        title: "ฉาก 2.1 สะพานที่พังครึ่งหนึ่ง",
+        story: "สะพานหินข้ามแม่น้ำสายหลักขาดสะบั้นลงตรงกลาง ชาวเมืองอีกฝั่งกำลังรอความช่วยเหลืออยู่",
+        question: "เธอจะหาทางข้ามสะพานนี้ไปได้อย่างไร?",
+        choices: [
+          { text: "วาดภาพสะพานไม้ต่อเติมขึ้นมาใหม่ด้วยจินตนาการ", dept: "DGA" },
+          { text: "ออกแบบโครงสร้างทางเดินชั่วคราวจากเศษวัสดุอย่างเป็นระบบ", dept: "DGD" },
+          { text: "คำนวณจังหวะกระโดดข้ามแท่นหินทีละขั้นเหมือนผ่านด่านเกม", dept: "IGD" },
+          { text: "สร้างสะพานแสงลวงตาที่ค่อย ๆ ก่อตัวเป็นทางเดินกลางอากาศ", dept: "AFX" },
+          { text: "ส่งสัญญาณชวนชาวเมืองทั้งสองฝั่งมาช่วยกันดึงเชือกข้ามฟาก", dept: "DEN" }
+        ]
+      },
+      {
+        id: "2.2",
+        chapter: "บทที่ 2 • ปัญหาของชาวเมือง",
+        chapterClass: "chapter-2",
+        image: "story-images/ฉาก 2.2 เด็กน้อยร้องไห้.jpg",
+        title: "ฉาก 2.2 เด็กน้อยร้องไห้",
+        story: "เด็กน้อยคนหนึ่งนั่งร้องไห้อยู่ริมถนน เพราะตัวละครเพื่อนซี้ในนิทานเล่มโปรดของเธอเลือนหายไปพร้อมกับสีสัน",
+        question: "เธอจะปลอบใจและช่วยเด็กน้อยคนนี้อย่างไร?",
+        choices: [
+          { text: "วาดตัวละครตัวใหม่ที่มีเอกลักษณ์น่ารักกว่าเดิมให้เธอทันที", dept: "DGA" },
+          { text: "จัดหน้าปกและตกแต่งสมุดนิทานเล่มนั้นให้ดูน่าอ่านอีกครั้ง", dept: "DGD" },
+          { text: "ชวนเด็กน้อยเล่นเกมทายปริศนาเพื่อตามหาตัวละครที่ซ่อนอยู่", dept: "IGD" },
+          { text: "เสกเงาบนกำแพงให้ขยับโลดแล่นเป็นตัวละครมีชีวิตขึ้นมา", dept: "AFX" },
+          { text: "เล่านิทานพร้อมทำเสียงพากย์สุดสนุกจนเด็กน้อยหัวเราะออกมา", dept: "DEN" }
+        ]
+      },
+      {
+        id: "2.3",
+        chapter: "บทที่ 2 • ปัญหาของชาวเมือง",
+        chapterClass: "chapter-2",
+        image: "story-images/ฉาก 2.3 ร้านเก่าแก่ที่ใกล้ปิด.jpg",
+        title: "ฉาก 2.3 ร้านเก่าแก่ที่ใกล้ปิด",
+        story: "ร้านขายของที่ระลึกเก่าแก่ประจำเมืองกำลังแขวนป้าย \"ปิด\" เพราะไม่มีใครแวะเวียนเข้ามาเลยตั้งแต่เมืองกลายเป็นสีเทา",
+        question: "เธอจะช่วยกอบกู้ร้านของคุณลุงเจ้าของร้านด้วยวิธีไหน?",
+        choices: [
+          { text: "วาดภาพมาสคอตและของที่ระลึกรุ่นลิมิเต็ดให้น่าสะสม", dept: "DGA" },
+          { text: "รีแบรนด์ป้ายหน้าร้านและจัดวางสินค้าใหม่ให้สะดุดตา", dept: "DGD" },
+          { text: "ทำตู้สุ่มกาชาปองและมินิเกมหน้าร้านให้คนแวะมาเล่น", dept: "IGD" },
+          { text: "ทำป้ายโฆษณาภาพเคลื่อนไหว 3 มิติลอยเด่นอยู่เหนือหลังคาร้าน", dept: "AFX" },
+          { text: "ไลฟ์สดรีวิวเรื่องราวสุดคลาสสิกของร้านเรียกคนทั้งเมืองมาอุดหนุน", dept: "DEN" }
+        ]
+      }
+    ];
+
+    const districtScenes = {
+      DGA: {
+        id: "3.DGA",
+        chapter: "บทที่ 3 • ย่านศิลป์ [DGA]",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.1 ย่านศิลป์ ตรอกจินตนาการ [DGA].jpg",
+        title: "ตรอกจินตนาการ",
+        story: "เส้นทางพาเธอมาหยุดที่ \"ตรอกจินตนาการ\" ที่นี่เต็มไปด้วยกระดาษร่างภาพ จานสี และเหล่าศิลปินที่กำลังปลุกชีพให้ลายเส้น",
+        question: "เมื่อได้นั่งลงหน้าโต๊ะวาดภาพ เธออยากสร้างสรรค์อะไรเป็นชิ้นแรก?",
+        choices: [
+          { text: "ออกแบบคาแรกเตอร์ฮีโร่ประจำเมืองที่มีเสน่ห์ไม่เหมือนใคร", dept: "DGA" },
+          { text: "วาดภาพทิวทัศน์โลกแฟนตาซีที่อลังการจนคนดูต้องหยุดมอง", dept: "DGA" },
+          { text: "วางสตอรี่บอร์ดเล่าเรื่องราวการผจญภัยให้คนอ่านอินตาม", dept: "DGA" }
+        ]
+      },
+      DGD: {
+        id: "3.DGD",
+        chapter: "บทที่ 3 • ย่านดีไซน์ [DGD]",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.2 ย่านดีไซน์ ถนนเอกลักษณ์ [DGD].jpg",
+        title: "ถนนเอกลักษณ์",
+        story: "เส้นทางพาเธอเข้าสู่ \"ถนนเอกลักษณ์\" ที่ทุกตัวอักษร คู่สี และโปสเตอร์ถูกจัดวางอย่างมีพลังและสื่อความหมาย",
+        question: "หากต้องออกแบบสัญลักษณ์ประจำเมืองใหม่ เธอจะเน้นเรื่องไหน?",
+        choices: [
+          { text: "ออกแบบโลโก้และชุดตัวอักษรที่เห็นปุ๊บก็จำได้ทันที", dept: "DGD" },
+          { text: "คุมโทนสีและกราฟิกให้สื่อสารอารมณ์ของเมืองได้อย่างแม่นยำ", dept: "DGD" },
+          { text: "ออกแบบโปสเตอร์และแพ็กเกจจิ้งที่ทั้งสวยและใช้งานได้จริง", dept: "DGD" }
+        ]
+      },
+      IGD: {
+        id: "3.IGD",
+        chapter: "บทที่ 3 • ย่านเกม [IGD]",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.3 ย่านเกม สนามแห่งการเล่น [IGD].jpg",
+        title: "สนามแห่งการเล่น",
+        story: "เส้นทางพาเธอมาถึง \"สนามแห่งการเล่น\" ที่เต็มไปด้วยจอยเกม ด่านทดสอบ และเสียงหัวเราะของผู้เล่นที่กำลังสนุกกับการแก้ปริศนา",
+        question: "ถ้าได้สร้างเกมของตัวเองขึ้นมา 1 เกม เธอจะเริ่มจากส่วนไหนก่อน?",
+        choices: [
+          { text: "คิดระบบการเล่น (Gameplay) และกติกาที่สนุกจนวางไม่ลง", dept: "IGD" },
+          { text: "ออกแบบด่าน (Level Design) ให้มีลูกเล่นและจุดเซอร์ไพรส์", dept: "IGD" },
+          { text: "สร้างโลกเสมือนจริงและอินเทอร์เฟซที่ผู้เล่นโต้ตอบได้ลื่นไหล", dept: "IGD" }
+        ]
+      },
+      AFX: {
+        id: "3.AFX",
+        chapter: "บทที่ 3 • ย่านภาพยนตร์ [AFX]",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.4 ย่านภาพยนตร์ กำแพงแห่งเรื่องราว [AFX].jpg",
+        title: "กำแพงแห่งเรื่องราว",
+        story: "เส้นทางพาเธอมาที่ \"กำแพงแห่งเรื่องราว\" สตูดิโอขนาดยักษ์ที่เต็มไปด้วยกล้องถ่ายทำ ไฟจัดฉาก และเอฟเฟกต์ภาพสุดตระการตา",
+        question: "เมื่อผู้กำกับส่งสัญญาณเริ่มถ่ายทำ เธออยากรับหน้าที่ดูแลส่วนไหน?",
+        choices: [
+          { text: "ปั้นโมเดล 3D และขยับแอนิเมชันให้ตัวละครดูมีชีวิตสมจริง", dept: "AFX" },
+          { text: "ใส่เอฟเฟกต์แสง ควัน และเวทมนตร์ (VFX) ให้ฉากดูทรงพลัง", dept: "AFX" },
+          { text: "จัดแสงและมุมกล้องในฉากให้ได้อารมณ์เหมือนภาพยนตร์ฟอร์มยักษ์", dept: "AFX" }
+        ]
+      },
+      DEN: {
+        id: "3.DEN",
+        chapter: "บทที่ 3 • ย่านบันเทิง [DEN]",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.5 ย่านบันเทิง เวทีแห่งตัวตน [DEN].jpg",
+        title: "เวทีแห่งตัวตน",
+        story: "เส้นทางพาเธอเข้าสู่ \"เวทีแห่งตัวตน\" สปอตไลต์ส่องสว่างท่ามกลางเสียงดนตรี และผู้คนที่กำลังรอชมโชว์สุดสร้างสรรค์",
+        question: "เมื่อก้าวขึ้นไปอยู่ท่ามกลางแสงไฟ เธออยากสร้างความประทับใจแบบไหน?",
+        choices: [
+          { text: "เป็นครีเอเตอร์หรือสตรีมเมอร์ที่เอนเตอร์เทนคนดูให้ยิ้มตามได้ตลอด", dept: "DEN" },
+          { text: "เป็นโปรดิวเซอร์เบื้องหลังที่รันโชว์และอีเวนต์ให้ออกมาสมบูรณ์แบบ", dept: "DEN" },
+          { text: "คิดคอนเทนต์ไวรัลที่ดึงดูดผู้คนทั้งเมืองให้มารวมตัวกัน", dept: "DEN" }
+        ]
+      }
+    };
+
+    const scenesAfterBranch = [
+      {
+        id: "3.6",
+        chapter: "บทที่ 3 • บททดสอบสำคัญ",
+        chapterClass: "chapter-3",
+        image: "story-images/ฉาก 3.6 ด่านทดสอบหน้าประตูหินผา.jpg",
+        title: "ด่านทดสอบหน้าประตูหินผา",
+        story: "อักษรรูนบนประตูหินผาขนาดใหญ่ส่องแสงสีฟ้าเรืองรอง เสียงก้องกังวานดังขึ้นเพื่อถามถึงความตั้งใจที่แท้จริงของนักเดินทาง",
+        question: "หากต้องฝึกฝนทักษะหนึ่งอย่างทุกวันโดยไม่เบื่อ เธอพร้อมฝึกอะไร?",
+        choices: [
+          { text: "ฝึกวาดเส้น ลงสี และสร้างสรรค์งานศิลปะในสไตล์ของตัวเอง", dept: "DGA" },
+          { text: "ฝึกจัดวางองค์ประกอบ ออกแบบกราฟิก และสื่อสารผ่านภาพ", dept: "DGD" },
+          { text: "ฝึกคิดระบบ ออกแบบด่าน และสร้างประสบการณ์โต้ตอบใหม่ ๆ", dept: "IGD" },
+          { text: "ฝึกทำแอนิเมชัน ปั้น 3D และสร้างเทคนิคภาพพิเศษ", dept: "AFX" },
+          { text: "ฝึกเล่าเรื่อง ผลิตคอนเทนต์ และสร้างความสุขให้ผู้ชม", dept: "DEN" }
+        ]
+      },
+      {
+        id: "4.1",
+        chapter: "บทที่ 4 • เพื่อนร่วมทาง",
+        chapterClass: "chapter-4",
+        image: "story-images/ฉาก 4.1 เจอเพื่อนสี่คน.jpg",
+        title: "ฉาก 4.1 เจอเพื่อนสี่คน",
+        story: "พ้นประตูหินผามาได้ เธอได้พบกับเพื่อนนักเดินทางอีก 4 คนที่ต่างมีความถนัดคนละด้าน ทุกคนตกลงจะร่วมมือกันปลุกสีสันให้คืนเทศกาล",
+        question: "ในทีมนี้ เธอจะอาสารับตำแหน่งไหน?",
+        choices: [
+          { text: "คนวาดภาพคอนเซปต์และออกแบบหน้าตาของงานทั้งหมด", dept: "DGA" },
+          { text: "คนคุมภาพรวมดีไซน์ โลโก้ และสื่อประชาสัมพันธ์ของทีม", dept: "DGD" },
+          { text: "คนวางระบบกิจกรรมและออกแบบลูกเล่นให้ผู้ร่วมงานได้เล่นสนุก", dept: "IGD" },
+          { text: "คนทำภาพเคลื่อนไหวและเอฟเฟกต์เปิดตัวสุดอลังการ", dept: "AFX" },
+          { text: "คนประสานงาน พิธีกร และสร้างบรรยากาศให้ทีมและผู้ชม", dept: "DEN" }
+        ]
+      },
+      {
+        id: "4.2",
+        chapter: "บทที่ 4 • เพื่อนร่วมทาง",
+        chapterClass: "chapter-4",
+        image: "story-images/ฉาก 4.2 เพื่อนเห็นไม่ตรงกัน.jpg",
+        title: "ฉาก 4.2 เพื่อนเห็นไม่ตรงกัน",
+        story: "ระหว่างทางสู่ลานเทศกาล เพื่อนในทีมเกิดความเห็นไม่ตรงกันว่าจะเลือกใช้เส้นทางไหนดี จนบรรยากาศเริ่มตึงเครียด",
+        question: "เธอจะคลี่คลายสถานการณ์นี้ให้ทีมเดินหน้าต่ออย่างไร?",
+        choices: [
+          { text: "วาดภาพจำลองให้เพื่อนเห็นภาพตรงกันว่าแต่ละทางจะออกมาเป็นอย่างไร", dept: "DGA" },
+          { text: "สรุปข้อดีข้อเสียของแต่ละทางให้ชัดเจนเพื่อตัดสินใจอย่างมีหลักการ", dept: "DGD" },
+          { text: "เสนอให้ลองทดสอบเส้นทางสั้น ๆ เหมือนทดลองเล่นด่านตัวอย่างก่อน", dept: "IGD" },
+          { text: "จำลองสถานการณ์ล่วงหน้าในหัวแล้วเลือกทางที่สร้างอิมแพกต์สูงสุด", dept: "AFX" },
+          { text: "ชวนทุกคนเปิดใจคุยกันและผสานไอเดียของทุกคนเข้าด้วยกัน", dept: "DEN" }
+        ]
+      },
+      {
+        id: "5.1",
+        chapter: "บทที่ 5 • คืนเทศกาล",
+        chapterClass: "chapter-5",
+        image: "story-images/ฉาก 5.1 ขึ้นเวที.jpg",
+        title: "ฉาก 5.1 ขึ้นเวที",
+        story: "คืนเทศกาลมาถึงแล้ว! สปอตไลต์ส่องลงมาที่กลางเวทีใหญ่ ผู้คนทั้งเมืองต่างเฝ้ารอประกายสีสันแรกที่จะจุดประกายความหวังอีกครั้ง",
+        question: "ไฮไลต์การแสดงบนเวทีของเธอคืออะไร?",
+        choices: [
+          { text: "วาดภาพสดขนาดยักษ์ที่ปลดปล่อยสีสันให้สาดกระจายไปทั่วท้องฟ้า", dept: "DGA" },
+          { text: "เปิดม่านสัญลักษณ์ใหม่ของเมืองที่เปล่งประกายสวยงามทุกมุมมอง", dept: "DGD" },
+          { text: "เปิดเกมอินเทอร์แอกทีฟให้คนทั้งเมืองร่วมกดและเล่นไปพร้อมกัน", dept: "IGD" },
+          { text: "ฉายภาพแอนิเมชันและเอฟเฟกต์แสงสีลอยโอบล้อมผู้ชมทั้งลาน", dept: "AFX" },
+          { text: "ชวนผู้คนทั้งเมืองขึ้นมาร้องเล่นและเฉลิมฉลองบนเวทีเดียวกัน", dept: "DEN" }
+        ]
+      },
+      {
+        id: "5.2",
+        chapter: "บทที่ 5 • คืนเทศกาล",
+        chapterClass: "chapter-5",
+        image: "story-images/ฉาก 5.2 สีกลับมาแล้ว.jpg",
+        title: "ฉาก 5.2 สีกลับมาแล้ว",
+        story: "แสงอาทิตย์ยามเช้าสาดส่องลงมาพร้อมกับสีสันที่กลับคืนสู่ Imagine City อย่างสมบูรณ์ เมืองกลับมามีชีวิตชีวาอีกครั้ง!",
+        question: "เมื่อมองดูเมืองที่สดใสตรงหน้า เธออยากให้ผู้คนจำเธอว่าเป็นใคร?",
+        choices: [
+          { text: "ศิลปินผู้แต่งแต้มจินตนาการให้โลกใบนี้สวยงาม", dept: "DGA" },
+          { text: "นักออกแบบผู้สร้างเอกลักษณ์และภาพจำให้เมือง", dept: "DGD" },
+          { text: "นักสร้างเกมผู้เปลี่ยนทุกพื้นที่ให้เต็มไปด้วยความสนุก", dept: "IGD" },
+          { text: "ผู้เสกชีวิตให้ภาพเคลื่อนไหวและสร้างความตื่นตาตื่นใจ", dept: "AFX" },
+          { text: "ผู้เชื่อมโยงหัวใจและสร้างรอยยิ้มให้ผู้คนทั้งเมือง", dept: "DEN" }
+        ]
+      },
+      {
+        id: "passport",
+        chapter: "ประตูสุดท้าย • บัตรผ่านนักเดินทาง",
+        chapterClass: "chapter-5",
+        image: "story-images/ประตูสุดท้าย บัตรผ่านนักเดินทาง.jpg",
+        title: "ประตูสุดท้าย: บัตรผ่านนักเดินทาง",
+        story: "ก่อนเธอจะก้าวเข้าสู่บทสรุปของตัวตน ผู้เฝ้าประตูหินผาขอดูบัตรผ่านสักใบ กรอกเท่าที่สะดวกได้เลย ข้อไหนไม่อยากตอบก็ข้ามได้ทันที",
+        isPassport: true
+      },
+      {
+        id: "ending",
+        chapter: "ฉากจบ • บทสรุปนักเดินทาง",
+        chapterClass: "chapter-5",
+        image: "story-images/ฉากจบ เธอคือนักเดินทางแบบไหน.jpg",
+        title: "ฉากจบ: เธอคือนักเดินทางแบบไหน",
+        isEnding: true
+      }
+    ];
+
+    let activeFlow = [...baseScenesBeforeBranch];
+
+    function buildBranchFlow() {
+      const entries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topScore = entries[0][1];
+      const chosenDepts = entries.filter(e => topScore - e[1] <= 1).slice(0, 2).map(e => e[0]);
+      const branchScenes = chosenDepts.map(code => districtScenes[code]);
+
+      activeFlow = [
+        ...baseScenesBeforeBranch,
+        ...branchScenes,
+        ...scenesAfterBranch
+      ];
+    }
+
+    function renderStep() {
+      const scene = activeFlow[stepIndex];
+      const bodyEl = document.body;
+      const chapterLabel = document.getElementById("chapterLabel");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      const imageBox = document.getElementById("imageBox");
+      const sceneImage = document.getElementById("sceneImage");
+      const prologueBanner = document.getElementById("prologueBanner");
+      const mainContent = document.getElementById("mainContent");
+
+      bodyEl.className = scene.chapterClass || "chapter-1";
+      chapterLabel.textContent = scene.chapter;
+
+      const totalApprox = activeFlow.length > 7 ? activeFlow.length - 1 : 14;
+      const pct = Math.min(100, Math.round((stepIndex / totalApprox) * 100));
+      progressFill.style.width = pct + "%";
+      progressText.textContent = pct + "%";
+
+      if (scene.isPrologue || !scene.image) {
+        imageBox.classList.add("hidden");
+        prologueBanner.classList.remove("hidden");
+      } else {
+        prologueBanner.classList.add("hidden");
+        imageBox.classList.remove("hidden");
+        sceneImage.src = scene.image;
+      }
+
+      const appContainer = document.getElementById("app");
+      appContainer.style.animation = "none";
+      void appContainer.offsetWidth;
+      appContainer.style.animation = "fadeIn 0.35s ease";
+
+      if (scene.isPrologue) {
+        mainContent.innerHTML = `
+          <h1>${scene.title}</h1>
+          <p class="story-text">${scene.story}</p>
+          <button class="primary-btn" onclick="nextStep()">เริ่มออกเดินทางสู่ Imagine City ✨</button>
+        `;
+        return;
+      }
+
+      if (scene.isPassport) {
+        mainContent.innerHTML = `
+          <h2>${scene.title}</h2>
+          <p class="story-text">${scene.story}</p>
+          <form id="passportForm" onsubmit="submitPassport(event)">
+            <div class="form-group">
+              <label class="form-label">1. ชื่อเล่นของเธอ <span class="form-hint">(ข้ามได้)</span></label>
+              <input type="text" class="form-input" name="nickname" placeholder="เช่น ไอซ์, มิน, เจ..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">2. ตอนนี้เรียนอยู่ชั้นไหน</label>
+              <select class="form-select" name="grade">
+                <option value="">-- เลือกชั้นเรียน (หรือข้าม) --</option>
+                <option value="ม.4">ม.4</option>
+                <option value="ม.5">ม.5</option>
+                <option value="ม.6">ม.6</option>
+                <option value="ปวช.">ปวช.</option>
+                <option value="ปวส.">ปวส.</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">3. เรียนสายอะไรอยู่</label>
+              <select class="form-select" name="track">
+                <option value="">-- เลือกสายการเรียน (หรือข้าม) --</option>
+                <option value="ศิลป์-คำนวณ">ศิลป์-คำนวณ</option>
+                <option value="ศิลป์-ภาษา">ศิลป์-ภาษา</option>
+                <option value="วิทย์-คณิต">วิทย์-คณิต</option>
+                <option value="สายอาชีพ">สายอาชีพ</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">4. อยู่จังหวัดอะไร</label>
+              <input type="text" class="form-input" name="province" placeholder="เช่น กรุงเทพฯ, ชลบุรี, เชียงใหม่..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">5. รู้จักคณะนี้จากที่ไหน</label>
+              <select class="form-select" name="source">
+                <option value="">-- เลือกช่องทาง (หรือข้าม) --</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="เพื่อนหรือรุ่นพี่">เพื่อนหรือรุ่นพี่</option>
+                <option value="ครูแนะแนว">ครูแนะแนว</option>
+                <option value="งานกิจกรรม">งานกิจกรรม</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">6. เลือกคณะโดยดูจากอะไรมากที่สุด <span class="form-hint">(เลือกได้สูงสุด 2 ข้อ)</span></label>
+              <div class="checkbox-grid" id="factorsGroup">
+                ${["ค่าเทอม", "ทุนการศึกษา", "ชื่อเสียงมหาวิทยาลัย", "อาชีพหลังเรียนจบ", "ผลงานของรุ่นพี่", "การเดินทาง", "ความชอบของตัวเอง", "ผู้ปกครองสนับสนุน"].map(item => `
+                  <label class="chip-option">
+                    <input type="checkbox" name="factors" value="${item}" onchange="limitCheckboxes(this, 2)" />
+                    <span>${item}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ</label>
+              <select class="form-select" name="stage">
+                <option value="">-- เลือกสถานะ (หรือข้าม) --</option>
+                <option value="เพิ่งเริ่มหาข้อมูล">เพิ่งเริ่มหาข้อมูล</option>
+                <option value="กำลังเปรียบเทียบหลายที่">กำลังเปรียบเทียบหลายที่</option>
+                <option value="ตั้งใจสมัครแล้ว">ตั้งใจสมัครแล้ว</option>
+                <option value="รอผลสอบที่อื่นก่อน">รอผลสอบที่อื่นก่อน</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">8. เคยทำงานสร้างสรรค์อะไรมาบ้าง <span class="form-hint">(เลือกได้หลายข้อ)</span></label>
+              <div class="checkbox-grid">
+                ${["วาดรูป", "ออกแบบ", "ตัดต่อวิดีโอ", "ทำเกม", "จัดกิจกรรม", "ถ่ายคอนเทนต์", "ยังไม่เคยเลย"].map(item => `
+                  <label class="chip-option">
+                    <input type="checkbox" name="experience" value="${item}" />
+                    <span>${item}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">9. อยากรับข่าวสารของคณะทางไหน</label>
+              <select class="form-select" name="contactChannel">
+                <option value="">-- เลือกช่องทางติดต่อ (หรือข้าม) --</option>
+                <option value="LINE">LINE</option>
+                <option value="อีเมล">อีเมล</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="โทรศัพท์">โทรศัพท์</option>
+              </select>
+            </div>
+
+            <button type="submit" class="primary-btn">ยื่นบัตรผ่านและดูผลลัพธ์ตัวตน 🚪✨</button>
+            <button type="button" class="secondary-btn" onclick="nextStep()">ข้ามไปดูฉากจบเลย</button>
+          </form>
+        `;
+        return;
+      }
+
+      if (scene.isEnding) {
+        renderEndingScreen(mainContent);
+        return;
+      }
+
+      const letters = ["ก", "ข", "ค", "ง", "จ"];
+      mainContent.innerHTML = `
+        <h2>${scene.title}</h2>
+        <p class="story-text">${scene.story}</p>
+        <div class="question-box">${scene.question}</div>
+        <div class="choices-list">
+          ${scene.choices.map((c, idx) => `
+            <button class="choice-btn" onclick="selectChoice('${c.dept}')">
+              <span class="choice-bullet">${letters[idx]}</span>
+              <span>${c.text}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectChoice(dept) {
+      if (scores[dept] !== undefined) {
+        scores[dept] += 1;
+      }
+      if (activeFlow[stepIndex].id === "2.3") {
+        buildBranchFlow();
+      }
+      nextStep();
+    }
+
+    function nextStep() {
+      if (stepIndex < activeFlow.length - 1) {
+        stepIndex++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function limitCheckboxes(checkbox, max) {
+      const checked = document.querySelectorAll('input[name="factors"]:checked');
+      if (checked.length > max) {
+        checkbox.checked = false;
+      }
+    }
+
+    function submitPassport(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      travelerData = {
+        nickname: formData.get("nickname") || "นักเดินทางปริศนา",
+        grade: formData.get("grade"),
+        track: formData.get("track"),
+        province: formData.get("province"),
+        source: formData.get("source"),
+        factors: formData.getAll("factors"),
+        stage: formData.get("stage"),
+        experience: formData.getAll("experience"),
+        contactChannel: formData.get("contactChannel")
+      };
+      nextStep();
+    }
+
+    function renderEndingScreen(container) {
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const first = sorted[0];
+      const second = sorted[1];
+      const isHybrid = (first[1] - second[1]) <= 1;
+
+      const nameDisplay = travelerData.nickname ? `คุณ${travelerData.nickname}` : "นักเดินทาง";
+      const primaryDept = deptResults[first[0]];
+      const secondaryDept = deptResults[second[0]];
+
+      let resultHTML = `
+        <h1>เธอคือนักเดินทางแบบไหน...</h1>
+        <p class="story-text">ยินดีต้อนรับสู่จุดหมายปลายทางของ Imagine City, <strong>${nameDisplay}</strong>! จากทุกเส้นทางที่เธอเลือกมา นี่คือตัวตนและสาขาที่ใช่สำหรับเธอที่ <strong>School of Digital Media (SDM)</strong></p>
+      `;
+
+      if (isHybrid) {
+        resultHTML += `
+          <div class="question-box" style="border-left-color: #846A9E;">
+            ✨ <strong>นักเดินทางสองสาย (Hybrid Path):</strong> เธอเดินมาตลอดทางโดยผสานพลังของสองศาสตร์เข้าด้วยกันได้อย่างลงตัว!
+          </div>
+        `;
+      }
+
+      resultHTML += createDeptCardHTML(primaryDept);
+
+      if (isHybrid) {
+        resultHTML += `<div class="hybrid-divider">+ ผสานพลังร่วมกับ +</div>`;
+        resultHTML += createDeptCardHTML(secondaryDept);
+      }
+
+      resultHTML += `
+        <div class="cta-box">
+          <p style="font-weight: 600; font-size: 1.02rem; margin-bottom: 14px;">
+            "ไม่ว่าเธอจะเป็นนักเดินทางแบบไหน เมืองนี้ยังมีที่ว่างรออยู่"
+          </p>
+          <a href="#register-sdm" class="primary-btn" onclick="alert('ระบบพร้อมเชื่อมต่อกับลิงก์รับสมัครสมาชิกและข้อมูลทุนการศึกษาของ SDM!')">
+            สมัครสมาชิก เพื่อรับข่าวกิจกรรมของ SDM และข้อมูลทุนการศึกษาก่อนใคร 🎓
+          </a>
+          <button class="secondary-btn" onclick="restartQuiz()">เล่นใหม่อีกครั้ง ↺</button>
+        </div>
+      `;
+
+      container.innerHTML = resultHTML;
+    }
+
+    function createDeptCardHTML(dept) {
+      return `
+        <div class="result-card">
+          <span class="dept-tag" style="background:${dept.color};">เรียนได้ที่: ${dept.major}</span>
+          <div class="char-showcase">
+            <img src="${dept.charImg}" alt="ตัวละคร ${dept.code}" onerror="this.parentElement.style.display='none'" />
+          </div>
+          <h2>${dept.title}</h2>
+          <p class="story-text" style="margin-top: 8px; margin-bottom: 12px; font-style: italic;">"${dept.quote}"</p>
+          <div style="font-weight: 600; font-size: 0.92rem;">อาชีพที่เกี่ยวข้องกับสายนี้:</div>
+          <div class="career-pills">
+            ${dept.careers.map(c => `<span class="career-pill">${c}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      for (let key in scores) scores[key] = 0;
+      travelerData = {};
+      activeFlow = [...baseScenesBeforeBranch];
+      stepIndex = 0;
+      renderStep();
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
